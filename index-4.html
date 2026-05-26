@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manjunath S B — About Me</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --accent: #e8c547;
+      --accent2: #ff5e3a;
+      --text: #f0ede6;
+      --muted: #888;
+      --border: #2a2a2a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .nav-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent2);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.6; }
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(6rem, 18vw, 16rem);
+      letter-spacing: -0.02em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(232,197,71,0.07);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      animation: driftUp 1.4s ease both;
+    }
+    @keyframes driftUp {
+      from { opacity: 0; transform: translate(-50%, -40%); }
+      to   { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    .hero-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeIn 0.6s 0.3s forwards;
+    }
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 10vw, 8rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      animation: fadeIn 0.7s 0.5s forwards;
+    }
+    .hero-name span { color: var(--accent); }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+      opacity: 0;
+      animation: fadeIn 0.7s 0.7s forwards;
+    }
+    .hero-badge {
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .hero-badge.red {
+      border-color: var(--accent2);
+      color: var(--accent2);
+    }
+
+    .hero-tagline {
+      margin-top: 1.5rem;
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeIn 0.7s 0.9s forwards;
+    }
+
+    .hero-scroll {
+      margin-top: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      opacity: 0;
+      animation: fadeIn 0.7s 1.1s forwards;
+    }
+    .hero-scroll-line { width: 40px; height: 1px; background: var(--accent); }
+    .hero-scroll span {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      padding: 5rem 2rem;
+      border-top: 1px solid var(--border);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .section-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1.2rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1;
+      margin-bottom: 1.8rem;
+    }
+    .accent-line {
+      width: 48px; height: 3px;
+      background: var(--accent2);
+      margin-bottom: 1.5rem;
+      border-radius: 2px;
+    }
+
+    /* ABOUT CARDS */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.8rem;
+      border-radius: 4px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .about-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .about-card-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .about-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .about-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    /* DREAM BANNER */
+    .dream-banner {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .dream-banner::before {
+      content: '★';
+      position: absolute;
+      right: 2rem; top: 50%;
+      transform: translateY(-50%);
+      font-size: 6rem;
+      color: rgba(232,197,71,0.06);
+      pointer-events: none;
+    }
+    .dream-banner .dream-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.8rem;
+    }
+    .dream-banner h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.1;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+    .dream-banner p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    /* GOALS */
+    .goal-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .goal-item:last-child { border-bottom: none; margin-bottom: 0; }
+    .goal-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--accent);
+      line-height: 1;
+      min-width: 2.5rem;
+    }
+    .goal-text h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .goal-text p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .footer-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .footer-info { font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">MSB</div>
+    <div class="nav-dot"></div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg-text">ENTREPRENEUR</div>
+    <div class="hero-label">✦ Personal Website</div>
+    <h1 class="hero-name">MANJUNATH <span>S B</span></h1>
+    <div class="hero-badges">
+      <div class="hero-badge">BBA Student</div>
+      <div class="hero-badge red">📈 Trader</div>
+      <div class="hero-badge">Shivamogga, India</div>
+    </div>
+    <p class="hero-tagline">
+      A student, a trader, and a future entrepreneur —
+      building skills every single day.
+    </p>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="section-tag">01 — About Me</div>
+    <div class="accent-line"></div>
+    <h2 class="section-title">Who Am I?</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-card-icon">🎓</div>
+        <h3>BBA Student</h3>
+        <p>I am studying Bachelor of Business Administration (BBA) at college. I am learning about business, management, and finance.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">📈</div>
+        <h3>Trader</h3>
+        <p>I am a trader. I study the markets, read charts, and make smart decisions with money every day.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🏙️</div>
+        <h3>Shivamogga</h3>
+        <p>I am from Shivamogga, a beautiful city in Karnataka, India. I am proud of my home.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🌐</div>
+        <h3>English Learner</h3>
+        <p>I am learning English every day. Good communication is important for every successful person.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DREAM -->
+  <section>
+    <div class="section-tag">02 — My Dream</div>
+    <div class="accent-line"></div>
+    <h2 class="section-title">My Big Dream</h2>
+    <div class="dream-banner">
+      <div class="dream-label">✦ The Vision</div>
+      <h3>Become a Successful Entrepreneur</h3>
+      <p>My dream is to build my own business and become a successful entrepreneur. I want to create something great — something that helps people and makes a difference in the world.</p>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section>
+    <div class="section-tag">03 — My Goals</div>
+    <div class="accent-line"></div>
+    <h2 class="section-title">My Goals</h2>
+
+    <div class="goal-item">
+      <div class="goal-num">01</div>
+      <div class="goal-text">
+        <h4>Complete my BBA degree</h4>
+        <p>I want to finish my studies and learn everything I can about business and management.</p>
+      </div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-num">02</div>
+      <div class="goal-text">
+        <h4>Grow as a trader</h4>
+        <p>I want to become a better trader — disciplined, patient, and consistent in the markets.</p>
+      </div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-num">03</div>
+      <div class="goal-text">
+        <h4>Start my own business</h4>
+        <p>One day, I will start my own business and become a successful entrepreneur. This is my biggest dream.</p>
+      </div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-num">04</div>
+      <div class="goal-text">
+        <h4>Speak English fluently</h4>
+        <p>I am learning English every day because communication is the key to success in business.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-name">MANJUNATH S B</div>
+    <div class="footer-info">BBA Student · Trader · Shivamogga, India 🇮🇳</div>
+  </footer>
+
+</body>
+</html>
